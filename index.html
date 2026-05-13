@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAT Attention Network Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="GAT Explorer home">
+      <span class="brand-mark"></span>
+      <span>GAT Explorer</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#konsep">Konsep</a>
+      <a href="#visualisasi">Visualisasi</a>
+      <a href="#alur">Alur</a>
+      <a href="#masa-depan">Masa Depan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Graph Neural Network dengan mekanisme perhatian</p>
+        <h1>Graph Attention Network</h1>
+        <p class="hero-copy">
+          GAT membantu model membaca graph seperti manusia membaca konteks:
+          tidak semua tetangga diberi bobot sama, hanya node yang paling relevan
+          yang memperoleh perhatian lebih besar.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#visualisasi">Jelajahi Visualisasi</a>
+          <a class="secondary-action" href="#konsep">Pelajari Konsep</a>
+        </div>
+      </div>
+      <div class="hero-stat" aria-label="Ringkasan GAT">
+        <span>Attention</span>
+        <strong>Adaptif</strong>
+      </div>
+    </section>
+
+    <section class="section intro-section" id="konsep">
+      <div class="section-heading">
+        <p class="eyebrow">Konsep Inti</p>
+        <h2>GAT memilih informasi tetangga yang paling penting.</h2>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card">
+          <span class="card-index">01</span>
+          <h3>Graph sebagai jaringan relasi</h3>
+          <p>Data direpresentasikan sebagai node dan edge. Node bisa berupa akun, molekul, dokumen, kota, sensor, atau entitas lain yang saling terhubung.</p>
+        </article>
+        <article class="concept-card">
+          <span class="card-index">02</span>
+          <h3>Attention sebagai bobot konteks</h3>
+          <p>Setiap node menghitung seberapa penting tetangganya. Bobot attention yang tinggi berarti tetangga tersebut lebih berpengaruh pada representasi baru.</p>
+        </article>
+        <article class="concept-card">
+          <span class="card-index">03</span>
+          <h3>Representasi baru yang lebih cerdas</h3>
+          <p>Fitur node diperbarui dengan agregasi berbobot. Hasilnya dapat dipakai untuk klasifikasi node, prediksi relasi, rekomendasi, dan analisis sistem kompleks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="visual-section" id="visualisasi">
+      <div class="visual-copy">
+        <p class="eyebrow">Visualisasi Interaktif</p>
+        <h2>Atur node fokus dan lihat arah perhatian berubah.</h2>
+        <p>
+          Pilih node pusat, ubah ketajaman attention, lalu amati edge yang menjadi lebih terang.
+          Ketika sharpness naik, model lebih selektif terhadap tetangga dengan skor tertinggi.
+        </p>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-toolbar" aria-label="Kontrol visualisasi">
+          <label>
+            Node Fokus
+            <select id="focusNode">
+              <option value="0">Sensor A</option>
+              <option value="1">Hub Riset</option>
+              <option value="2">Kota Cerdas</option>
+              <option value="3">Energi</option>
+              <option value="4">Kesehatan</option>
+              <option value="5">Mobilitas</option>
+            </select>
+          </label>
+          <label>
+            Sharpness
+            <input id="sharpness" type="range" min="0.6" max="2.2" value="1.2" step="0.1">
+          </label>
+          <button id="pulseButton" type="button" aria-label="Jalankan ulang pulsa perhatian">Pulse</button>
+        </div>
+
+        <div class="graph-panel">
+          <canvas id="gatCanvas" width="1100" height="680" aria-label="Visualisasi interaktif Graph Attention Network"></canvas>
+          <aside class="attention-panel">
+            <h3>Bobot Attention</h3>
+            <div id="attentionBars" class="attention-bars"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow-section" id="alur">
+      <div class="section-heading">
+        <p class="eyebrow">Alur Algoritma</p>
+        <h2>Dari fitur mentah menuju prediksi graph.</h2>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <span>1</span>
+          <h3>Transformasi Fitur</h3>
+          <p>Setiap node melewati layer linear agar berada pada ruang representasi yang sama.</p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <h3>Hitung Skor Attention</h3>
+          <p>Pasangan node bertetangga dibandingkan untuk mendapatkan skor relevansi lokal.</p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <h3>Normalisasi Softmax</h3>
+          <p>Skor diubah menjadi bobot probabilistik sehingga total perhatian pada tetangga menjadi stabil.</p>
+        </div>
+        <div class="step">
+          <span>4</span>
+          <h3>Agregasi Berbobot</h3>
+          <p>Informasi tetangga digabungkan sesuai bobot attention untuk membentuk embedding baru.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="future-section" id="masa-depan">
+      <div class="future-content">
+        <p class="eyebrow">Arah Masa Depan</p>
+        <h2>GAT cocok untuk dunia yang makin terhubung.</h2>
+        <p>
+          Dari kota cerdas, penemuan obat, keamanan siber, sistem rekomendasi, sampai riset iklim,
+          GAT memberi cara bagi AI untuk memahami relasi, prioritas, dan konteks dalam jaringan besar.
+        </p>
+      </div>
+      <div class="future-grid">
+        <div>Smart City</div>
+        <div>Drug Discovery</div>
+        <div>Cybersecurity</div>
+        <div>Climate Graph</div>
+        <div>Recommender AI</div>
+        <div>Knowledge Graph</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>GAT Explorer</span>
+    <span>Visualisasi edukatif HTML, CSS, dan JavaScript</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
